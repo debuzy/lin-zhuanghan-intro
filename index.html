@@ -663,6 +663,123 @@
             box-shadow: 0 8px 30px rgba(9, 132, 227, 0.6);
         }
 
+        /* ===== 照片集 ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-card {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            aspect-ratio: 4 / 3;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* ===== 家教经历 ===== */
+        .tutoring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tutoring-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tutoring-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-1);
+        }
+
+        .tutoring-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .tutoring-card .tutoring-period {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .tutoring-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .tutoring-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .tutoring-result {
+            display: inline-block;
+            margin-top: 0.8rem;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, rgba(9, 132, 227, 0.1), rgba(108, 92, 231, 0.1));
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .tutoring-feature {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #f1f3f5;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .tutoring-feature h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tutoring-feature p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
         /* ===== 响应式 ===== */
         @media (max-width: 768px) {
             .hero h1 {
@@ -709,8 +826,10 @@
         <div class="nav-logo">Lin Zhuanghan</div>
         <ul class="nav-links">
             <li><a href="#about">关于我</a></li>
+            <li><a href="#gallery">照片</a></li>
             <li><a href="#skills">技能</a></li>
             <li><a href="#experience">经历</a></li>
+            <li><a href="#tutoring">家教</a></li>
             <li><a href="#hobbies">爱好</a></li>
             <li><a href="#contact">联系</a></li>
         </ul>
@@ -767,6 +886,28 @@
                         <div class="stat-number" data-target="150">0</div>
                         <div class="stat-label">阅读文献</div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片集 -->
+    <section class="section" id="gallery" style="background: #f1f3f5;">
+        <div class="container">
+            <h2 class="section-title reveal">我的照片</h2>
+            <p class="section-desc reveal">记录生活中的美好瞬间</p>
+            <div class="gallery-grid">
+                <div class="gallery-card reveal">
+                    <img src="2.jpg" alt="照片1" loading="lazy">
+                </div>
+                <div class="gallery-card reveal">
+                    <img src="3.jpg" alt="照片2" loading="lazy">
+                </div>
+                <div class="gallery-card reveal">
+                    <img src="4.jpg" alt="照片3" loading="lazy">
+                </div>
+                <div class="gallery-card reveal">
+                    <img src="5.jpg" alt="照片4" loading="lazy">
                 </div>
             </div>
         </div>
@@ -894,6 +1035,38 @@
         </div>
     </section>
 
+    <!-- 家教经历 -->
+    <section class="section" id="tutoring">
+        <div class="container">
+            <h2 class="section-title reveal">家教经历</h2>
+            <p class="section-desc reveal">用心传授知识，见证每一位学生的进步</p>
+            <div class="tutoring-grid">
+                <div class="tutoring-card reveal">
+                    <div class="tutoring-period">2023 - 2024</div>
+                    <h3>初中化学辅导 · 学生A</h3>
+                    <p>针对学生基础薄弱的问题，采用流程图教学法梳理化学反应逻辑，帮助学生建立系统的知识框架。重点攻克电化学与化学方程式配平难点。</p>
+                    <div class="tutoring-result">成绩提高 7 分</div>
+                </div>
+                <div class="tutoring-card reveal">
+                    <div class="tutoring-period">2024 - 2025</div>
+                    <h3>初中化学辅导 · 学生B</h3>
+                    <p>结合学生的学习特点制定个性化辅导方案，运用思维导图和流程图教学，将抽象的化学概念可视化，显著提升学生的理解能力和考试技巧。</p>
+                    <div class="tutoring-result">排名进入年级前 100</div>
+                </div>
+                <div class="tutoring-card reveal">
+                    <div class="tutoring-period">2025 - 至今</div>
+                    <h3>初中化学辅导 · 学生C</h3>
+                    <p>延续流程图教学特色，聚焦电化学方向的重难点突破，通过实验演示与理论讲解相结合的方式，帮助学生深入理解化学原理。</p>
+                    <div class="tutoring-result">成绩提高 4 分</div>
+                </div>
+            </div>
+            <div class="tutoring-feature reveal">
+                <h3>教学特色</h3>
+                <p>擅长使用流程图教学法，将复杂的化学知识体系化、可视化，专注电化学方向辅导</p>
+            </div>
+        </div>
+    </section>
+
     <!-- 兴趣爱好 -->
     <section class="section" id="hobbies" style="background: #f1f3f5;">
         <div class="container">
@@ -933,17 +1106,17 @@
                 <div class="contact-card reveal">
                     <div class="contact-icon">📧</div>
                     <h3>电子邮箱</h3>
-                    <p>example@email.com</p>
+                    <p>1658725798@qq.com</p>
                 </div>
                 <div class="contact-card reveal">
-                    <div class="contact-icon">📱</div>
-                    <h3>微信</h3>
-                    <p>LinZhuangHan</p>
+                    <div class="contact-icon">📞</div>
+                    <h3>电话</h3>
+                    <p>18005925287</p>
                 </div>
                 <div class="contact-card reveal">
-                    <div class="contact-icon">🔗</div>
-                    <h3>GitHub</h3>
-                    <p>github.com/linzhuanghan</p>
+                    <div class="contact-icon">🏫</div>
+                    <h3>学校</h3>
+                    <p>福建师范大学</p>
                 </div>
             </div>
         </div>
